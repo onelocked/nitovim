@@ -34,6 +34,7 @@
                   withRuby = false;
                   withNodeJs = false;
                   withPerl = false;
+                  version.enableNixpkgsReleaseCheck = false;
                 }
               ];
             }).config.build.package
