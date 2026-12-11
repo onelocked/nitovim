@@ -247,6 +247,9 @@
           focus_kitty_window(tostring(chosen.id))
         end
 
+        _G.focus_herdr_pane = focus_herdr_pane
+        _G.focus_herdr_kitty_window = focus_herdr_kitty_window
+
         local function focus_hit(hit)
           if hit.herdr_pane_id and hit.herdr_pane_id ~= "" then
             if hit.herdr_pane_id ~= vim.env.HERDR_PANE_ID then
