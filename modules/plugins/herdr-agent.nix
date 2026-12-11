@@ -4,7 +4,7 @@
     {
       extraConfigLua = # lua
         ''
-          -- <leader>aa: insert file/selection ref into the workspace agent's input box, then focus it.
+          -- <leader>aa: insert @file[/:lines] into the workspace agent's input box, then focus it.
 
           local function list_agents()
             local herdr = vim.fn.exepath("herdr")
@@ -49,10 +49,11 @@
           end
 
           local function capture()
-            local path = vim.api.nvim_buf_get_name(0)
-            if path == "" then
+            local raw = vim.api.nvim_buf_get_name(0)
+            if raw == "" then
               return nil
             end
+            local path = vim.fn.fnamemodify(raw, ":.")
             local mode = vim.api.nvim_get_mode().mode
             if mode ~= "v" and mode ~= "V" and mode ~= "\22" then
               return { path = path }
@@ -92,10 +93,10 @@
             end
             local text
             if snap.srow then
-              text = snap.srow == snap.erow and string.format("%s:%d ", snap.path, snap.srow)
-                or string.format("%s:%d-%d ", snap.path, snap.srow, snap.erow)
+              text = snap.srow == snap.erow and string.format("@%s:%d ", snap.path, snap.srow)
+                or string.format("@%s:%d-%d ", snap.path, snap.srow, snap.erow)
             else
-              text = snap.path .. " "
+              text = "@" .. snap.path .. " "
             end
 
             local res = vim.system({ herdr, "pane", "send-text", agent.pane_id, text }, { text = true }):wait()
